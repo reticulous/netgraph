@@ -4165,14 +4165,21 @@ void ngWake() { if (s_task) xTaskNotifyGive(s_task); }
 void dumpEmit(const char* line, void*) { cliPrintf("  %s\n", line); }
 
 void cliNetgraph(const char* args) {
+    if (std::strcmp(args, "help") == 0) {
+        cliPrintf("%-*s graph store; dump; links; members; crawl; sync; rebuild\n", CLI_HELP_COL, "netgraph [...]");
+        return;
+    }
     if (cliWantsHelp(args)) {
-        cliPrintf("netgraph                     store summary\n");
-        cliPrintf("netgraph d[ump] [<prefix>]   records as pipe text\n");
-        cliPrintf("netgraph l[inks]             the resolved graph — what is drawn\n");
-        cliPrintf("netgraph m[embers]           who announced management, and what they said\n");
-        cliPrintf("netgraph c[rawl] [<hash>]    visit the community, or one node\n");
-        cliPrintf("netgraph s[ync] <hash>       run a record exchange by hand\n");
-        cliPrintf("netgraph r[ebuild]           rebuild our own record\n");
+        cliPrintf("usage: netgraph [d[ump] [<prefix>]|l[inks]|m[embers]|c[rawl] [<hash>]|s[ync] <hash>|r[ebuild]]\n");
+        cliPrintf("  (no args)           store summary: self, usage, one line per record\n");
+        cliPrintf("  d[ump] [<prefix>]   records as pipe text, optionally only origins with this prefix\n");
+        cliPrintf("  l[inks]             the resolved graph — what is drawn\n");
+        cliPrintf("  m[embers]           who announced management, and what they said\n");
+        cliPrintf("  c[rawl] [<hash>]    visit the community, or one node (answers go to the log)\n");
+        cliPrintf("  s[ync] <hash>       run a record exchange by hand\n");
+        cliPrintf("  r[ebuild]           rebuild our own record\n");
+        cliPrintf("  <hash> is a %d-hex identity hash (or full %d); spaces in it are ignored.\n",
+                  (int)(2 * RNSD_IDENT_HASH_LEN), (int)(4 * RNSD_IDENT_HASH_LEN));
         return;
     }
     char sub[16] = {};

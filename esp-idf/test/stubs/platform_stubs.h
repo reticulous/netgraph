@@ -100,6 +100,7 @@ inline size_t itsRecv(int, void*, size_t, TickType_t) { return 0; }
 
 /* ── cli ── */
 typedef void (*cli_cmd_cb_t)(const char*);
+#define CLI_HELP_COL 23
 inline void cliRegisterCmd(const char*, cli_cmd_cb_t) {}
 inline bool cliWantsHelp(const char*) { return false; }
 inline bool cliVerbIs(const char*, const char*, size_t) { return false; }
